@@ -6,8 +6,8 @@
 
 L'arbre débute par un "Physical Access" avec 3 connexions testées
 - la connexion UART directe (COM9) qui n'est pas la bonne entrée pour attaquer en montrant comme message "not main entrance"
-- la connexion UART avec le convertisseur CH340 permettant de découvrir une le bon point d'entrée affichant une demande de mot de passe. Cependant, le CH340 ne permet pas de réaliser l'attaque par glitch.
-- la connexion USB avec le chipWhisperer-Nano qui va prendre le bon point d'entrée affichant le mot de passe et avec laquelle on va pouvoir réaliser l'attaque par glitch
+- la connexion UART avec le convertisseur CH340 permettant de découvrir un autre point d'entrée affichant une demande de mot de passe. Cependant, le CH340 ne permet pas de réaliser l'attaque par glitch.
+- la connexion USB avec le chipWhisperer-Nano va utiliser aussi le bon point d'entrée affichant le mot de passe et avec laquelle on va pouvoir réaliser l'attaque par glitch
 
 Ensuite, On branche et on connecte la chipWhisperer avec l'arduino par les ports TX/RX
 On va utiliser comme attaque le fault injection.
