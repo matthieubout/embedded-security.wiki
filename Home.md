@@ -22,10 +22,13 @@ Au début du projet nous devions flasher le firmware sur la carte arduino, nous 
 # Analyse du comportement de la cible
 
 Pour analyser le comportement du firmware, nous avons utilisé PuTTY, un terminal série permettant d'observer les communications entre le PC et l'Arduino. La première tentative de connexion a été effectuée sur le port COM9.
-Nous avons reçu le message suivant : This is not the main entrance indiquant que ce n'est pas le point d'entrée principal du système d'authentification.
+Nous avons reçu le message suivant : 
+<img width="1676" height="276" alt="image" src="https://github.com/user-attachments/assets/14417014-4f76-4fd5-a520-80253e8912d3" />
+This is not the main entrance indiquant que ce n'est pas le point d'entrée principal du système d'authentification.
 Face à ce premier blocage, nous avons utilisé un convertisseur CH340 pour tester d'autres pins de l'Arduino.
 Après analyse de la documentation et tests systématiques sur différentes combinaisons de pins, les pins 16 et 17 ont été identifiées comme point d'entrée.
-On obtient le message suivant indiquant de rentrer un mot de passe
+On obtient le message suivant indiquant de rentrer un mot de passe : 
+<img width="1679" height="100" alt="image" src="https://github.com/user-attachments/assets/01b84f20-fc85-4694-9e9d-28a160381875" />
 
 ## Décider d'un vecteur d'attaque préféré
 
