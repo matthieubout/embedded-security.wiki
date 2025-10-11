@@ -23,7 +23,7 @@ Au début du projet nous devions flasher le firmware sur la carte arduino, nous 
 
 Pour analyser le comportement du firmware, nous avons utilisé PuTTY, un terminal série permettant d'observer les communications entre le PC et l'Arduino. La première tentative de connexion a été effectuée sur le port COM9.
 Nous avons reçu le message suivant : 
-<img width="1676" height="276" alt="image" src="https://github.com/user-attachments/assets/14417014-4f76-4fd5-a520-80253e8912d3" />
+<img width="1675" height="114" alt="image" src="https://github.com/user-attachments/assets/48622158-8363-47eb-8c6c-1cbc34a01571" />
 This is not the main entrance indiquant que ce n'est pas le point d'entrée principal du système d'authentification.
 Face à ce premier blocage, nous avons utilisé un convertisseur CH340 pour tester d'autres pins de l'Arduino.
 Après analyse de la documentation et tests systématiques sur différentes combinaisons de pins, les pins 16 et 17 ont été identifiées comme point d'entrée.
