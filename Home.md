@@ -22,7 +22,6 @@ Lorsque ces deux paramètres sont mis en place, le glitch va provoquer un dysfon
 
 La cible est l'Arduino Uno exécutant un firmware qui contient la demande de vérification de mot de passe. Dans le code du firmware, il y a une fonction "early_exit_compare" qui va comparer caractère par caractère le mot de passe. Si on perturbe l'électricité au moment où la fonction compare alors la fonction peut réagir byzarrement en sautant l'instruction qui vérifie les caractères et ainsi nous donner l'accès. Le problème est que le processeur ne comprend pas qu'il y a un problème et il exécute les instructions sans réfléchir, même si les conditions électriques ne sont pas normales.
  
-<img width="1491" height="35" alt="image" src="https://github.com/user-attachments/assets/ab415123-c7a5-4b4e-900c-95cac1611dbe" />
 
 ## Début du projet : Localisation de la vulnérabilité
 
