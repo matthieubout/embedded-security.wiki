@@ -39,18 +39,36 @@ Nous avons trouvé l'entrée sur laquelle nous allons attaquer l'Arduino.
 
 ## Début de l'attaque : Soudures, Branchements, Développement de la chipwhisperer
 
-Pour réaliser l'attaque, nous devions utiliser la chipwhisperer nano (outil conçu pour les attaques matérielles). Nous avons soudé les connecteurs, puis remplacer les coonexions RX TX du CH340 par celles de la Chipwhisperer. Ensuite, nous avons branché "Vref" de la Chipwhisperer vers l'alimentation de la carte. Grâce à ce branchement, la Chipwhisperer a une référence de tension correcte.
+Pour réaliser l'attaque, nous devions utiliser la chipwhisperer nano (outil conçu pour les attaques matérielles). Nous avons soudé les connecteurs, puis remplacer les coonexions RX TX du CH340 par celles de la Chipwhisperer. Ensuite, nous avons branché "Vref" de la Chipwhisperer vers l'alimentation de la carte. Grâce à ce branchement, la Chipwhisperer a une référence de tension correcte. 
+Voici la représentation du circuit : 
 
+Image
 
-Pour analyser le comportement du firmware, nous avons utilisé PuTTY, . La première tentative de connexion a été effectuée sur le port COM9.
-Nous avons reçu le message suivant : 
+Voici la représentation schématique du circuit : 
+
+Image
+
+On pouvait faire deux approches avec la ChipWhisperer : soit du fault injection plus précisément du voltage glitching (perturber l'électricité pour faire bugger le système), soit de la power analysis (mesurer la consommation pour déduire ce qu'il fait). J'ai choisi le fault injection parce que pendant les séances de labo, c'était celui que j'avais le mieux compris. Lors des séances de power analysis, je comprenais pas vraiment ce qui se passait à chaque étape. Avec le fault injection, c'était plus direct : on perturbe, on regarde si ça change quelque chose et on règle. Pour moi, c'était une vision plus logique.
+Pour mettre en place le voltage glitching, nous avons utilisé un transistor MOSFET branché comme l'image suivante : 
+
+image
+
+L'idée était que lorsque la chipwhisperer envoie la perturbation sur l'Arduino, le transistor s'active et court circuite l'alimentation vers la masse provoquant une baisse de tension pendant quelques instants sur l'Arduino.
+
+## Tests et résultats
+
+Nous avons rencontré plusieurs problèmes : 
+
+Le premier problème consiste à savoir si nous arrivions à envoyer une perturbation.
+Pour vérifier que le glitch était vraiment en train de sortir de la pin GLITCH, nous avons branché un oscilloscope. Si le signal sort, on devait voir une perturbation sur l'écran. Or, on obtenait une sinusoïde normale et stable. Donc, la ChipWhisperer n'envoyait aucun signal.
+
+Ensuite, on a aussi testé si le trigger matériel fonctionnait en branchant la broche 13 de l'Arduino (qui s'allume pendant la vérification du mot de passe) à l'entrée de trigger de la ChipWhisperer (pin 16). La LED "ARM" de la ChipWhisperer s'allumait, ce qui signifiait qu'elle était prête et en attente du signal pour déclencher le glitch. Cependant, la LED "TRIGGER" ne s'allumait jamais, ce qui voulait dire que la ChipWhisperer n'a jamais reçu le signal attendu en provenance de la broche 13 de l'Arduino. En d'autres termes, même si l'Arduino allumait la pin 13 pendant la vérification du mot de passe, la ChipWhisperer ne voyait tout simplement pas ce signal.
+
+Malheureusement suite à ces problèmes, nous n'avons pas réussi à obtenir le message secret.
+
+## Contre Mesure
+
 <img width="1675" height="114" alt="image" src="https://github.com/user-attachments/assets/48622158-8363-47eb-8c6c-1cbc34a01571" />
-"This is not the main entrance" indiquant que ce n'est pas le point d'entrée principal du système d'authentification.
-Face à ce premier blocage, nous avons utilisé un convertisseur CH340 pour tester d'autres pins de l'Arduino.
-Après analyse de la documentation et tests systématiques sur différentes combinaisons de pins, les pins 16 et 17 ont été identifiés comme point d'entrée.
-On obtient le message suivant indiquant de rentrer un mot de passe : 
+
 <img width="1679" height="100" alt="image" src="https://github.com/user-attachments/assets/01b84f20-fc85-4694-9e9d-28a160381875" />
 
-## Décider d'un vecteur d'attaque préféré
-
-J'ai décidé de partir sur le fault injection comme vecteur d'attaque
