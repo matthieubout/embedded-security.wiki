@@ -31,7 +31,7 @@ Une fois le code flashé, nous nous avons utilisé l'application Putty (un termi
 
 image
 
-Après avoir obtenu ce message, nous avons du changer de communication avec l'Arduino et utiliser un CH340 qui va pouvoir communiquer avec l'Arduino avec les ports TX et RX. En regardant la datasheet de l'Arduino, nous avons trouvé la localisation de ces ports TX, RX et nous avons pu faire la liaison avec le CH340. Puis, sur Putty, nous avons obtenu le message suivant 👍  
+Après avoir obtenu ce message, nous avons du changer de communication avec l'Arduino et utiliser un CH340 qui va pouvoir communiquer avec l'Arduino avec les ports TX et RX. En regardant la datasheet de l'Arduino, nous avons trouvé la localisation de ces ports TX, RX et nous avons pu faire la liaison avec le CH340. Puis, sur Putty, nous avons obtenu le message suivant :
 
 image
 
