@@ -29,11 +29,11 @@ La cible est l'Arduino Uno exécutant un firmware qui contient la demande de vé
 Tout au début du projet, nous avons du faire flasher le firmware sur la carte Arduino pour pouvoir avoir accès au mécanisme d'authentification à tester. Nous l'avons flashé avec la commande suivante :"     "
 Une fois le code flashé, nous nous avons utilisé l'application Putty (un terminal série) pour observer et tester les réponses de l'Arduino sur le port "COM9" c'est grâce à ça que l'on a découvert le premier message qui indiquait que ce n'était pas la bonne entrée pour attaque l'Arduino
 
-image
+<img width="1675" height="114" alt="image" src="https://github.com/user-attachments/assets/48622158-8363-47eb-8c6c-1cbc34a01571" />
 
 Après avoir obtenu ce message, nous avons du changer de communication avec l'Arduino et utiliser un CH340 qui va pouvoir communiquer avec l'Arduino avec les ports TX et RX. En regardant la datasheet de l'Arduino, nous avons trouvé la localisation de ces ports TX, RX et nous avons pu faire la liaison avec le CH340. Puis, sur Putty, nous avons obtenu le message suivant :
 
-image
+<img width="1679" height="100" alt="image" src="https://github.com/user-attachments/assets/01b84f20-fc85-4694-9e9d-28a160381875" />
 
 Nous avons trouvé l'entrée sur laquelle nous allons attaquer l'Arduino.
 
@@ -68,7 +68,7 @@ Malheureusement suite à ces problèmes, nous n'avons pas réussi à obtenir le 
 
 ## Contre Mesure
 
-<img width="1675" height="114" alt="image" src="https://github.com/user-attachments/assets/48622158-8363-47eb-8c6c-1cbc34a01571" />
 
-<img width="1679" height="100" alt="image" src="https://github.com/user-attachments/assets/01b84f20-fc85-4694-9e9d-28a160381875" />
+
+
 
