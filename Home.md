@@ -65,8 +65,27 @@ Ensuite est survenu un autre problème : j'ai aussi testé si le trigger matéri
 
 Malheureusement suite à ces problèmes, je n'ai pas réussi à obtenir le message secret.
 
-## Contre Mesure
+## Analyse de la sévérité de l'attaque
 
+Pour évaluer la sévérité de la vulnérabilité découverte sur l'Arduino UNO, nous avons utilisé la méthodologie CVSS. La vulnérabilité est limitée par le besoin d'accès physique et la complexité extrême du timing requis. Le score obtenu est de 6.4/10.
+
+<img width="1520" height="405" alt="image" src="https://github.com/user-attachments/assets/acc65241-6641-4a45-b059-f90c7d4c04f4" />
+
+Explication des différents points :
+- Attack Vector : Physical car l'attaquant doit être sur place avec la chipwhisperer branchée sur l'Arduino
+- Attack Complexity : High car le timing est très précis
+- Privileges Required : None (N) car pas besoin d'être admin, n'importe qui peut utiliser le matériel
+- User Interaction : None (N) car l'utilisateur n'a pas besoin de faire quelque chose, l'attaque est réalisée sans son intervention
+- Scope : Unchanged (U) car quand tu arrives à passer la demande de mot de passe, tu restes toujours au sein de l'Arduino
+- Confidentiality : High (H) car quand tu arrives à passer la demande de mot de passe, tu peux lire toutes les données
+- Integrity : High (H) car tu peux aussi modifier les données, changer le code aussi
+- Availability : High (H) car quand tu as le contrôle de l'Arduino, tu peux le reset complètement
+
+## Contre mesures
+
+Aujourd'hui le problème est que l'Arduino vérifie une fois si le mot de passe est juste. Or, si il se trompe alors l'accès est garantie. Donc, je propose de mettre 2 vérifications de mot de passe. Avec cette démarche, même si on réussit à perturber la première vérification, la deuxième détecte le problème, il faudrait perturber 2 fois au même moment, ce qui semble beaucoup plus complexe.
+
+La 2 -ème contre mesure pourrait être d'encapsuler l'Arduino ce qui empêcherait l'accès direct aux pins et aux broches (impossibilité de brancher un transistor "MOSFET" pour court circuiter l'alimentation ce qui rendrait le fault injection beaucoup plus difficile
 
 
 
