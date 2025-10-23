@@ -87,6 +87,14 @@ Aujourd'hui le problème est que l'Arduino vérifie une fois si le mot de passe 
 
 La 2 -ème contre mesure pourrait être d'encapsuler l'Arduino ce qui empêcherait l'accès direct aux pins et aux broches (impossibilité de brancher un transistor "MOSFET" pour court circuiter l'alimentation ce qui rendrait le fault injection beaucoup plus difficile
 
+## Deuxième vecteur d'attaque
+
+Au lieu de perturber l'alimentation avec du voltage glitching, on aurait pu aussi essayer le clock glitching. L'idée c'est de perturber l'horloge du 
+processeur au lieu de la tension. Si on fait une perturbation sur l'horloge au bon moment pendant que le processeur compare le mot de passe, on peut faire en sorte que l'instruction de comparaison ne fonctionne pas. Du coup le processeur peut sauter la vérification et accepter le mot de passe même si ce n'est pas le bon. On aurait pu essayer le clock glitching plutôt que le voltage glitching parce que la ChipWhisperer Nano a une pin "CLKOUT" qui semble fonctionner contrairement à la pin GLITCH qui 
+
+## Contre mesures
+
+La façon la plus simple est seulement de protéger physiquement le cristal d'horloge de l'Arduino. Le cristal est la source qui génère l'horloge, donc si on le met en place où l'attaquant ne peut pas y toucher, c'est gagné. On peut juste encapsuler le cristal dans de la résine ou le mettre dans un boîtier fermé. Comme ça, même si quelqu'un a accès à l'Arduino, il ne peut pas le perturber.
 
 
 
