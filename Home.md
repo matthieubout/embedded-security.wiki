@@ -41,7 +41,7 @@ J'ai trouvé l'entrée sur laquelle j'allais attaquer l'Arduino.
 Pour réaliser l'attaque, je devais utiliser la chipwhisperer nano (outil conçu pour les attaques matérielles). J'ai soudé les connecteurs, puis remplacer les connexions RX TX du CH340 par celles de la Chipwhisperer. Ensuite, j'ai branché "Vref" de la Chipwhisperer vers l'alimentation de la carte. Grâce à ce branchement, la Chipwhisperer a une référence de tension correcte. 
 Voici la représentation du circuit : 
 
-Image
+<img width="1476" height="990" alt="image" src="https://github.com/user-attachments/assets/ebb8ef6b-1370-44a4-a096-04cc84d31fbc" />
 
 Voici la représentation schématique du circuit : 
 
@@ -90,7 +90,7 @@ La 2 -ème contre mesure pourrait être d'encapsuler l'Arduino ce qui empêchera
 ## Deuxième vecteur d'attaque
 
 Au lieu de perturber l'alimentation avec du voltage glitching, on aurait pu aussi essayer le clock glitching. L'idée c'est de perturber l'horloge du 
-processeur au lieu de la tension. Si on fait une perturbation sur l'horloge au bon moment pendant que le processeur compare le mot de passe, on peut faire en sorte que l'instruction de comparaison ne fonctionne pas. Du coup le processeur peut sauter la vérification et accepter le mot de passe même si ce n'est pas le bon. On aurait pu essayer le clock glitching plutôt que le voltage glitching parce que la ChipWhisperer Nano a une pin "CLKOUT" qui semble fonctionner contrairement à la pin GLITCH qui 
+processeur au lieu de la tension. Si on fait une perturbation sur l'horloge au bon moment pendant que le processeur compare le mot de passe, on peut faire en sorte que l'instruction de comparaison ne fonctionne pas. Du coup le processeur peut sauter la vérification et accepter le mot de passe même si ce n'est pas le bon. On aurait pu essayer le clock glitching plutôt que le voltage glitching parce que la ChipWhisperer Nano a une pin "CLKOUT" qui semble peut être fonctionner contrairement à la pin GLITCH qui m'a bien embêté.
 
 ## Contre mesures
 
