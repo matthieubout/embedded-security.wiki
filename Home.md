@@ -25,7 +25,7 @@ La cible est l'Arduino Uno exécutant un firmware qui contient la demande de vé
 
 ## Début du projet : Localisation de la vulnérabilité
 
-Tout au début du projet, j'ai dû faire flasher le firmware sur la carte Arduino pour pouvoir avoir accès au mécanisme d'authentification à tester. Je l'ai flashé avec la commande suivante :"     "
+Tout au début du projet, j'ai dû faire flasher le firmware sur la carte Arduino pour pouvoir avoir accès au mécanisme d'authentification à tester. Je l'ai flashé avec la commande suivante :"avrdude -v -patmega328p -carduino -P COM9 -b115200 -Uflash:w:secure_sketch_v20251001.0.elf"
 Une fois le code flashé, j'ai utilisé l'application Putty (un terminal série) pour observer et tester les réponses de l'Arduino sur le port "COM9". C'est grâce à çette démarche que j'ai découvert le premier message qui indiquait que ce n'était pas la bonne entrée pour attaquer l'Arduino.
 
 <img width="1675" height="114" alt="image" src="https://github.com/user-attachments/assets/48622158-8363-47eb-8c6c-1cbc34a01571" />
